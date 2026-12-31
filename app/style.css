@@ -1,0 +1,31 @@
+* {box-sizing:border-box}
+body {
+  margin:0; height:100vh; padding:5vh 6vw;
+  background:#081427 url(horizon.svg) top center/100% 58vh no-repeat;
+  color:#f5fbff; font:1.55vw Arial,sans-serif;
+}
+header,footer,h2,.history {display:flex; align-items:center}
+header {height:8vh; font-size:2.55vw; font-weight:bold; letter-spacing:-.05em}
+img {width:4.45vw; margin-right:1vw}
+header span {margin-left:1.7vw; border-left:1px solid #53637a; padding-left:1.7vw; font-size:1.55vw; color:#c1d1e4; letter-spacing:0; font-weight:normal}
+#mode {margin-left:auto; background:#0b1c32; border:1px solid #496079; border-radius:3vw; padding:.78vw 1.3vw; letter-spacing:0; font-size:1.38vw}
+#mode:before {content:""; display:inline-block; width:.72vw; height:.72vw; border-radius:50%; margin-right:.75vw; background:currentColor; vertical-align:10%}
+#mode.on,#label,svg {color:#72f1cf}
+#mode.warn,#label.warn {color:#ffd698}
+section {height:40vh; display:flex; flex-direction:column; justify-content:center}
+#label {font-size:1.34vw; letter-spacing:.14em; text-transform:uppercase; font-weight:bold}
+h1 {margin:1.2vh 0 1.6vh; font-size:4.4vw; letter-spacing:-.045em; line-height:1.1}
+p {margin:0; line-height:1.38; color:#bfcee1}
+#info {white-space:pre-line; width:51vw; font-size:1.75vw}
+.history {height:25vh; border:1px solid #2b415a; border-radius:1.65vw; background:linear-gradient(115deg,#162d46,#102239)}
+article {width:33.33%; padding:0 2.2vw; height:17.2vh}
+article+article {border-left:1px solid #344d65}
+h2 {margin:0; font-size:1.6vw; color:#d5e4f4; font-weight:normal}
+svg {width:1.95vw; height:1.95vw; margin-right:.7vw; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; fill:none}
+strong {display:block; font-size:2.05vw; margin:1.65vh 0 .85vh; letter-spacing:-.035em}
+article p,footer p {font-size:1.4vw}
+footer {height:17vh; padding-top:1.7vh}
+footer p {margin-left:auto; max-width:37vw; text-align:right}
+button {border:none; border-radius:3vw; padding:1.24vw 2.25vw; font:bold 1.65vw Arial,sans-serif; margin-right:1.7vw; background:#203650; color:#f2f7ff}
+button:focus,button:hover {background:#78f3cf; color:#09233a; outline:none; box-shadow:0 0 0 .24vw #081427,0 0 0 .44vw white}
+button:disabled {opacity:.55}

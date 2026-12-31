@@ -8,10 +8,14 @@ Renew checks the LG Developer Mode session on your TV and requests an extension 
 
 **Hardware validation pending.** Targets webOS TV 22 and newer with WebAssembly enabled in the TV's Node service runtime. Tests use synthetic sessions. Firmware can restrict token access, service storage, scheduled callbacks or TLS. Keep a separate expiry reminder until you have observed a verified renewal on your TV. Expiry can remove sideloaded apps.
 
+![Renew dashboard with example session data](preview.png)
+
+The home screen shows the last check and its outcome, the last verified extension and when the next check is due. Remaining time is estimated from LG’s last reading when you open or refresh the app. Refreshing reads saved activity without contacting LG. Times use the TV clock. The preview uses simulated data.
+
 ## Set up
 
 1. Sign in to LG's Developer Mode app and confirm your session is active. [LG setup guide](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app)
-2. Download the `.ipk` from Releases. Install it with webOS Dev Manager or run `ares-install -d YOUR_TV io.github.danzig666.renew_1.0.0_all.ipk` on a configured computer.
+2. Download the `.ipk` from Releases. Install it with webOS Dev Manager or run `ares-install -d YOUR_TV io.github.danzig666.renew_1.1.0_all.ipk` on a configured computer.
 3. Launch **Renew** and choose **Enable renewal** with the remote. Leave the TV online for the first check. Close the app once the result appears. Use only one renewal tool at a time.
 4. Reopen it the next day and check that **Last check** advances without opening the app to trigger it. **Refresh status** reads saved results. Confirm the extended hours in LG Developer Mode after the first renewal.
 
@@ -38,7 +42,7 @@ ares-config --profile tv
 bash build.sh
 ```
 
-The build checks Rust and the compiled module, exercises mocked network and activity failures, builds the IPK, then unpacks it and runs the packaged UI and service against test doubles. Output is in `dist/`. The GitHub workflow builds on main, pull requests and manual runs. Push a matching version tag such as `v1.0.0` to publish the tested IPK and SHA256SUMS.
+The build checks Rust and the compiled module, exercises mocked network and activity failures, builds the IPK, then unpacks it and runs the packaged UI and service against test doubles. Output is in `dist/`. The GitHub workflow builds on main, pull requests and manual runs. Push a matching version tag such as `v1.1.0` to publish the tested IPK and SHA256SUMS.
 
 ## Credits and licensing
 
