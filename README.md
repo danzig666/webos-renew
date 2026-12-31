@@ -8,9 +8,19 @@ Renew checks the LG Developer Mode session on your TV and requests an extension 
 
 **Hardware validation pending.** Tests use synthetic sessions. Firmware can restrict token access, service storage, scheduled callbacks or TLS. Keep a separate expiry reminder until you have observed a verified renewal on your TV. Expiry can remove sideloaded apps.
 
-![Renew dashboard with example session data](preview.png)
+## Screenshots
 
-The home screen shows the last check and its outcome, the last verified extension and when the next check is due. Remaining time is estimated from LG’s last reading when you open or refresh the app. Refreshing reads saved activity without contacting LG. Times use the TV clock. The preview uses simulated data.
+The dashboard shows the estimated time left, the last check, the last verified renewal and when the next check is due. **Refresh status** reads saved activity without contacting LG. Times use the TV clock.
+
+![Dashboard showing 27 days and 10 hours remaining and the next scheduled check](preview.png)
+
+These browser captures use simulated session data. Select a screenshot to view it at full size.
+
+| First launch | Renewal verified |
+| --- | --- |
+| [![Renewal off with Enable renewal selected](docs/screenshots/off.png)](docs/screenshots/off.png) | [![LG confirmed a longer session, with the renewal time shown](docs/screenshots/renewed.png)](docs/screenshots/renewed.png) |
+| **Automatic retry** | **Expired session** |
+| [![An incomplete check with the next retry time](docs/screenshots/retry.png)](docs/screenshots/retry.png) | [![Expired session with instructions to sign in through LG Developer Mode](docs/screenshots/expired.png)](docs/screenshots/expired.png) |
 
 ## Compatibility
 
