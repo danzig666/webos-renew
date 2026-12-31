@@ -11,16 +11,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: |
           rustup target add wasm32-unknown-unknown
           rustup component add clippy rustfmt
-          npm install -g @webos-tools/cli@3.2.6 --ignore-scripts
+          npm install -g @webos-tools/cli@3.2.6 --ignore-scripts --no-audit --no-fund
           ares-config --profile tv
           bash build.sh
       - uses: actions/upload-artifact@v4

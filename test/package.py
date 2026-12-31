@@ -1,5 +1,6 @@
 """Check the real IPK, including the files the TV service will load."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -12,7 +13,10 @@ assert ipk.stat().st_size < 300000
 with tempfile.TemporaryDirectory() as tmp:
     def unpack(file):
         subprocess.run(["tar", "-xf", str(file)], cwd=tmp, check=True)
-    unpack(ipk)
+    if os.name == "nt":
+        unpack(ipk)
+    else:
+        subprocess.run(["ar", "x", str(ipk)], cwd=tmp, check=True)
     unpack("data.tar.gz")
     root = Path(tmp) / "usr/palm"
     service = root / "services" / (name + ".service")
