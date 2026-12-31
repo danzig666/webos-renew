@@ -1,0 +1,49 @@
+name: Build and release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          rustup target add wasm32-unknown-unknown
+          rustup component add clippy rustfmt
+          npm install -g @webos-tools/cli@3.2.6 --ignore-scripts
+          ares-config --profile tv
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webos-renew
+          path: dist/
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: webos-renew
+      - name: Verify version and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          test -f "io.github.danzig666.renew_${GITHUB_REF_NAME#v}_all.ipk"
+          gh release create "$GITHUB_REF_NAME" ./*.ipk SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Renew $GITHUB_REF_NAME" \
+            --notes "Install the IPK with LG Developer Mode enabled. Open Renew and select Enable renewal. Targets webOS TV 22 and newer with WebAssembly support. Automated tests use simulated LG and webOS services. Physical TV operation remains unverified. Keep a manual expiry reminder."

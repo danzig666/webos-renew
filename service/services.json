@@ -1,0 +1,1 @@
+{"id":"io.github.danzig666.renew.service","description":"Renew LG Developer Mode","services":[{"name":"io.github.danzig666.renew.service"}],"requiredACG":["activity.operation"]}

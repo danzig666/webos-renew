@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Renew</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 10%,#153d51,#081628 70%);color:#eff9ff;font:2vw Arial,sans-serif;height:100vh;padding:6vh 8vw}
+header{display:flex;align-items:center;font-size:2.4vw;font-weight:bold}img{width:5vw;margin-right:1vw}
+small{margin-left:auto;color:#9ebaca;font-size:1.55vw;font-weight:normal}
+main{margin-top:7vh}#mode{color:#69f2ce;text-transform:uppercase;letter-spacing:.18em;font-size:1.55vw}
+h1{font-size:4.7vw;margin:2vh 0;letter-spacing:-.04em}
+p{color:#c3d6e0;line-height:1.4;margin:1vh 0;max-width:76vw}#dates{font-size:1.55vw;color:#9ebaca;min-height:6vh;margin-top:3vh}
+button{font:inherit;border:0;border-radius:1vw;margin:3vh 1vw 0 0;padding:1.25vw 2vw;background:#24455c;color:white}
+button:focus,button:hover{background:#75f6d2;color:#082338;outline:solid .24vw white;outline-offset:.28vw}
+</style></head>
+<body><header><img src="largeIcon.png" alt="">Renew<small>LG Developer Mode</small></header>
+<main><div id="mode">Session renewal</div><h1 id="title">Connecting…</h1>
+<p id="info"></p><p id="dates"></p>
+<button id="toggle" hidden>Enable renewal</button><button id="refresh">Refresh status</button></main>
+<script src="app.js"></script></body></html>
