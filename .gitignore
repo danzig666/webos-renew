@@ -4,3 +4,6 @@
 /node_modules/
 *.ipk
 /service/state.json*
+/service/legacy.js
+/service/promise.js
+/service/promise-LICENSE.txt

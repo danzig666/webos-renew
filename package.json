@@ -1,0 +1,9 @@
+{
+  "name": "renew-build",
+  "private": true,
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "binaryen": "123.0.0",
+    "promise-polyfill": "8.3.0"
+  }
+}

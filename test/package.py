@@ -32,5 +32,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert package["name"] == name + ".service"
     assert json.loads((service / "services.json").read_text())["services"][0]["name"] == package["name"]
     subprocess.run(["node", "test/service.js", str(service)], check=True)
+    subprocess.run(["node", "test/legacy.js", str(service), "fallback"], check=True)
     subprocess.run(["node", "test/ui.js", str(ui)], check=True)
 print("IPK verified", ipk.stat().st_size, "bytes")

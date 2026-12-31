@@ -64,3 +64,8 @@ assert.equal(value('title'),'Service unavailable');
 assert.equal(value('next'),'Unknown');
 assert.equal(document.activeElement,elements.refresh);
 console.log('Passed UI history, forecasts, errors, resume and remote checks');
+
+// Earlier webOS web engines expose the Palm bridge.
+state={enabled:false};
+vm.runInNewContext(fs.readFileSync(dir+'/app.js','utf8'),{PalmServiceBridge:Bridge,document,setTimeout,clearTimeout});
+assert.equal(value('mode'),'Auto renewal off');

@@ -1,10 +1,11 @@
 'use strict';
+var Task = typeof Promise === 'function' ? Promise : require('./promise');
 var validToken = require('./worker').validToken;
 function createRequest(https, timeoutMs) {
   https = https || require('https');
   timeoutMs = timeoutMs || 10000;
   return function request(operation, token) {
-    return new Promise(function (resolve, reject) {
+    return new Task(function (resolve, reject) {
       if (
         (operation !== 'check' && operation !== 'reset') ||
         !validToken(token)
@@ -19,7 +20,8 @@ function createRequest(https, timeoutMs) {
         if (finished) return;
         finished = true;
         clearTimeout(timer);
-        if (req) req.destroy();
+        if (req && req.destroy) req.destroy();
+        else if (req && req.abort) req.abort();
         reject(new Error(code));
       }
       timer = setTimeout(function () {
@@ -34,6 +36,7 @@ function createRequest(https, timeoutMs) {
         req = https.request(
           {
             hostname: 'developer.lge.com',
+            servername: 'developer.lge.com',
             port: 443,
             method: 'GET',
             path:

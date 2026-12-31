@@ -46,4 +46,4 @@ jobs:
           test -f "io.github.danzig666.renew_${GITHUB_REF_NAME#v}_all.ipk"
           gh release create "$GITHUB_REF_NAME" ./*.ipk SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Renew $GITHUB_REF_NAME" \
-            --notes "Install the IPK with LG Developer Mode enabled. Open Renew and select Enable renewal. Targets webOS TV 22 and newer with WebAssembly support. Automated tests use simulated LG and webOS services. Physical TV operation remains unverified. Keep a manual expiry reminder."
+            --notes "Install the IPK with LG Developer Mode enabled. Open Renew and select Enable renewal. One IPK for modern and older runtimes. Includes an ES5 build of the Rust core for TVs without WebAssembly. Legacy TV compatibility is experimental. Automated tests use simulated LG and webOS services. Physical TV operation remains unverified. Keep a manual expiry reminder."

@@ -1,10 +1,12 @@
+main {display:block}
+[hidden] {display:none!important}
 * {box-sizing:border-box}
 body {
   margin:0; height:100vh; padding:5vh 6vw;
   background:#081427 url(horizon.svg) top center/100% 58vh no-repeat;
   color:#f5fbff; font:1.55vw Arial,sans-serif;
 }
-header,footer,h2,.history {display:flex; align-items:center}
+header,footer,h2,.history {display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center}
 header {height:8vh; font-size:2.55vw; font-weight:bold; letter-spacing:-.05em}
 img {width:4.45vw; margin-right:1vw}
 header span {margin-left:1.7vw; border-left:1px solid #53637a; padding-left:1.7vw; font-size:1.55vw; color:#c1d1e4; letter-spacing:0; font-weight:normal}
@@ -12,7 +14,7 @@ header span {margin-left:1.7vw; border-left:1px solid #53637a; padding-left:1.7v
 #mode:before {content:""; display:inline-block; width:.72vw; height:.72vw; border-radius:50%; margin-right:.75vw; background:currentColor; vertical-align:10%}
 #mode.on,#label,svg {color:#72f1cf}
 #mode.warn,#label.warn {color:#ffd698}
-section {height:40vh; display:flex; flex-direction:column; justify-content:center}
+section {height:40vh; display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center}
 #label {font-size:1.34vw; letter-spacing:.14em; text-transform:uppercase; font-weight:bold}
 h1 {margin:1.2vh 0 1.6vh; font-size:4.4vw; letter-spacing:-.045em; line-height:1.1}
 p {margin:0; line-height:1.38; color:#bfcee1}

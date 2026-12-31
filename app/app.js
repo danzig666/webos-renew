@@ -1,23 +1,23 @@
 'use strict';
 function el(id) { return document.getElementById(id); }
 function text(id, value) { el(id).textContent = value; }
-const toggle = el('toggle'), refresh = el('refresh');
-let pending = null, enabled = false;
+var toggle = el('toggle'), refresh = el('refresh');
+var pending = null, enabled = false;
 
 function date(time) {
-  const d = new Date(time);
-  const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  var d = new Date(time);
+  var months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   function two(n) { return ('0' + n).slice(-2); }
   return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()+' · '+two(d.getHours())+':'+two(d.getMinutes());
 }
 function duration(ms) {
-  const m = Math.floor(ms / 60000);
+  var m = Math.floor(ms / 60000);
   if (m < 1) return 'Under a minute';
   if (m < 60) return m+' min';
   if (m < 1440) return Math.floor(m/60)+'h '+m%60+'m';
   return Math.floor(m/1440)+'d '+Math.floor(m/60)%24+'h';
 }
-const outcomes = {
+var outcomes = {
   healthy:'More than 7 days left. No extension needed.',
   renewed:'LG confirmed a longer session.',
   expired:'LG reported no time left.',
@@ -33,13 +33,13 @@ function headline(label, title, info, warn) {
   text('info',info);
 }
 function render(s, keepFocus) {
-  const now = Date.now();
+  var now = Date.now();
   enabled = s.enabled;
-  const good = s.status === 'healthy' || s.status === 'renewed';
-  const left = s.checked + s.seconds*1000 - now;
-  const current = good && now >= s.checked && left > 0;
-  const retry = s.checked && !good && s.status !== 'expired';
-  const due = !s.next || now >= s.next || now < s.checked;
+  var good = s.status === 'healthy' || s.status === 'renewed';
+  var left = s.checked + s.seconds*1000 - now;
+  var current = good && now >= s.checked && left > 0;
+  var retry = s.checked && !good && s.status !== 'expired';
+  var due = !s.next || now >= s.next || now < s.checked;
   toggle.hidden = false;
   toggle.textContent = enabled ? 'Disable renewal' : 'Enable renewal';
   text('mode',enabled ? 'Auto renewal on' : 'Auto renewal off');
@@ -60,7 +60,7 @@ function render(s, keepFocus) {
       s.warning ? 'Renew is off. webOS could not confirm removal of the schedule. Any remaining checks will be skipped.' :
       'Renew checks Developer Mode daily. With 7 days or less left, it asks LG for more time and verifies the extension.',s.warning);
   } else if (current) {
-    const expiry = 'Estimated expiry · '+date(now + left)+'\n';
+    var expiry = 'Estimated expiry · '+date(now + left)+'\n';
     headline('Estimated time left',duration(left)+' remaining', expiry +
       (left <= 604800000 ? 'Renew will request more time if LG confirms 7 days or less at the next check.' :
       'Renew checks daily and asks LG for more time at 7 days or less.'));
@@ -78,8 +78,8 @@ function render(s, keepFocus) {
 }
 function call(method) {
   if (pending) return;
-  const keepFocus = document.activeElement === refresh;
-  const request = pending = {};
+  var keepFocus = document.activeElement === refresh;
+  var request = pending = {};
   toggle.disabled = refresh.disabled = true;
   headline('Developer Mode', method === 'enable' ? 'Enabling renewal…' :
     method === 'disable' ? 'Disabling renewal…' : 'Reading status…',
@@ -93,25 +93,26 @@ function call(method) {
     toggle.hidden = true;
     text('mode','Status unknown');
     el('mode').className = 'warn';
-    ['checked','renewed','next'].forEach(id => text(id,'Unknown'));
-    ['result','verified','plan','hint'].forEach(id => text(id,''));
+    ['checked','renewed','next'].forEach(function(id){text(id,'Unknown');});
+    ['result','verified','plan','hint'].forEach(function(id){text(id,'');});
     headline('Connection issue','Service unavailable',
       'Refresh status to retry. If the problem persists, check your installation and verify the session in LG Developer Mode.',true);
     refresh.focus();
   }
-  request.timer = setTimeout(()=>finish(),50000);
+  request.timer = setTimeout(function(){finish();},50000);
   try {
-    const bridge = request.bridge = new WebOSServiceBridge();
+    var Bridge = typeof WebOSServiceBridge !== 'undefined' ? WebOSServiceBridge : PalmServiceBridge;
+    var bridge = request.bridge = new Bridge();
     bridge.onservicecallback = function(raw) {
-      let data;
+      var data;
       try { data = JSON.parse(raw); } catch (_) {}
       finish(data);
     };
     bridge.call('luna://io.github.danzig666.renew.service/'+method,'{}');
   } catch (_) { finish(); }
 }
-toggle.onclick = ()=>call(enabled ? 'disable' : 'enable');
-refresh.onclick = ()=>call('status');
+toggle.onclick = function(){call(enabled ? 'disable' : 'enable');};
+refresh.onclick = function(){call('status');};
 document.onkeydown = function(e) {
   if (e.keyCode === 37 && !toggle.hidden) toggle.focus();
   if (e.keyCode === 39) refresh.focus();
